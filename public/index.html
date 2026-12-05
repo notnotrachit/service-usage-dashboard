@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142522">
+  <title>Service usage · Ops Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to overview</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#overview"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Ops Desk</a>
+      <nav aria-label="Dashboard">
+        <a href="#overview"><span aria-hidden="true">▦</span> Overview</a>
+        <a href="#services"><span aria-hidden="true">≡</span> Services</a>
+        <a href="#quality" id="quality-link"><span aria-hidden="true">◇</span> Data quality</a>
+      </nav>
+      <div class="rail-foot"><span></span> Usage snapshot <time id="snapshot-date"></time></div>
+    </aside>
+
+    <main id="overview">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Operations / Monitoring</p>
+          <h1>Service usage</h1>
+          <p class="page-description">Review traffic, errors, and spend across your services.</p>
+        </div>
+        <p class="snapshot" id="snapshot"></p>
+      </header>
+
+      <form id="filters" class="filters" aria-label="Usage filters" hidden>
+        <label>Service<select name="service" id="service"><option value="">All services</option></select></label>
+        <label>Start date<input name="from" id="from" type="date" required></label>
+        <label>End date<input name="to" id="to" type="date" required></label>
+        <button type="submit" class="primary">Apply filters</button>
+        <button type="button" id="reset" class="quiet">Reset</button>
+      </form>
+      <p id="message" role="status" class="message">Loading usage data…</p>
+      <button type="button" id="retry" hidden>Retry</button>
+
+      <div id="results" hidden>
+        <section class="insight" id="insight" aria-labelledby="insight-title">
+          <span class="insight-icon" aria-hidden="true">↗</span>
+          <div>
+            <p class="eyebrow" id="insight-label">Needs attention</p>
+            <h2 id="insight-title"></h2>
+            <p id="insight-detail"></p>
+          </div>
+          <button type="button" class="insight-action" id="inspect">View service <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="metrics" aria-label="Usage totals">
+          <article class="card metric">
+            <h2>Total requests</h2><strong id="requests"></strong><p id="requests-detail"></p>
+          </article>
+          <article class="card metric">
+            <h2>Weighted error rate</h2><strong id="rate"></strong><p id="rate-detail"></p>
+          </article>
+          <article class="card metric">
+            <h2>Reported spend</h2><strong id="cost"></strong><p id="cost-detail"></p>
+          </article>
+        </section>
+
+        <section class="card trend" aria-labelledby="chart-title">
+          <div class="section-header">
+            <div><h2 id="chart-title">Daily error rate</h2><p>Failed requests as a share of reported traffic</p></div>
+            <span class="chart-range" id="chart-range"></span>
+          </div>
+          <div id="chart" class="chart"></div>
+          <p class="chart-detail" id="chart-detail" aria-live="polite"></p>
+          <p id="chart-coverage" class="legend" hidden><span></span> Incomplete coverage</p>
+        </section>
+
+        <section class="card services" id="services" aria-labelledby="services-title">
+          <div class="section-header">
+            <div><h2 id="services-title">Service breakdown</h2><p id="service-count"></p></div>
+            <label class="search"><span class="visually-hidden">Search by service or region</span>
+              <input id="search" type="search" placeholder="Search service or region">
+            </label>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Service breakdown table">
+            <table>
+              <thead><tr><th scope="col">Service</th><th scope="col">Requests</th><th scope="col">Error rate</th><th scope="col">Spend</th><th scope="col">7-day signal</th></tr></thead>
+              <tbody id="service-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <details class="card quality" id="quality">
+          <summary><span>Data quality</span><span id="coverage"></span></summary>
+          <ul id="quality-issues"></ul>
+        </details>
+      </div>
+      <noscript>Enable JavaScript to view the dashboard.</noscript>
+    </main>
+  </div>
+</body>
+</html>
